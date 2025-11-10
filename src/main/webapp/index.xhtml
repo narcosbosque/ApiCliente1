@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
+	xmlns:p="http://primefaces.org/ui" xmlns:f="jakarta.faces.core">
+<h:head>
+	<title>Inicio</title>
+</h:head>
+<h:body>
+	<h1>#{copo.mensaje}</h1>
+	<h:form>
+		<p:panel header="Paises del mundo">
+			<p:panel id="panel1" header="Buscar País">
+				<p:inputText value="#{copo.countryName}"
+					placeholder="Ingrese país (ej: Colombia)" />
+				<p:commandButton value="Buscar" action="#{copo.buscar}"
+					update="total" />
+			</p:panel>
+			<p:outputPanel id="total">
+				<p:panel header="Resultados" rendered="#{not empty copo.country}">
+					<h3>#{copo.country.name['official']}</h3>
+					<p>Capital: #{copo.country.capital[0]}</p>
+					<p>Región: #{copo.country.region}</p>
+					<p>Subregión: #{copo.country.subregion}</p>
+					<p>Población: #{copo.country.population}</p>
+					<p:graphicImage value="#{copo.country.flags.png}" width="150" />
+				</p:panel>
+			</p:outputPanel>
+		</p:panel>
+	</h:form>
+</h:body>
+</html>
